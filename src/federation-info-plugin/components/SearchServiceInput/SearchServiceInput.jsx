@@ -13,12 +13,6 @@ const SearchServiceInput = ({ query, setQuery }) => (
         size="small"
         variant="outlined"
         margin="none"
-        inputProps={{
-          style: {
-            padding: '0',
-            height: '40px'
-          }
-        }}
         placeholder="Search Services..."
         sx={{
           background: 'rgba(229, 229, 229, 0.37)',
@@ -27,24 +21,32 @@ const SearchServiceInput = ({ query, setQuery }) => (
             border: '0'
           }
         }}
-        InputProps={{
-          startAdornment: (
-            <InputAdornment
-              position="start"
-              style={{ height: 'auto', marginTop: '0' }}
-            >
-              <SearchIcon size="large" />
-            </InputAdornment>
-          ),
-          endAdornment: (
-            <InputAdornment
-              position="end"
-              onClick={() => setQuery('')}
-              style={{ height: 'auto' }}
-            >
-              {!!query && <ClearIcon />}
-            </InputAdornment>
-          )
+        slotProps={{
+          htmlInput: {
+            style: {
+              padding: '0',
+              height: '40px'
+            }
+          },
+          input: {
+            startAdornment: (
+              <InputAdornment
+                position="start"
+                style={{ height: 'auto', marginTop: '0' }}
+              >
+                <SearchIcon />
+              </InputAdornment>
+            ),
+            endAdornment: (
+              <InputAdornment
+                position="end"
+                onClick={() => setQuery('')}
+                style={{ height: 'auto' }}
+              >
+                {!!query && <ClearIcon />}
+              </InputAdornment>
+            )
+          }
         }}
       ></TextField>
     </FormControl>

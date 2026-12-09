@@ -90,7 +90,11 @@ const SchemaOperationTable = ({
   }
 
   return (
-    <Accordion expanded={isExpanded} onChange={handleAccordionChange}>
+    <Accordion
+      expanded={isExpanded}
+      onChange={handleAccordionChange}
+      slots={{ heading: 'div' }}
+    >
       {name && (
         <StyledAccordionSummary>
           <h3 style={{ margin: 0 }}>{name}</h3>
