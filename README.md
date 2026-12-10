@@ -73,6 +73,20 @@ app.register(federationInfo, {
 app.listen({ port: 3000 })
 ```
 
+## Compatibility
+
+The plugin uses the GraphiQL 3 APIs of `@graphiql/react` (`useSchemaContext`, `useTheme`, `Spinner`, `useDragResize`) and is tested with the versions Mercurius serves:
+
+| Package | Version |
+|---|---|
+| `graphiql` | 3.8.3 |
+| `@graphiql/react` | 0.28.2 (bundled in `graphiql` 3.8.3) |
+| `react`, `react-dom` | 18 |
+
+`mercurius-federation-info` loads the plugin from unpkg with a major range (`^0` by default) on the GraphiQL and React that Mercurius serves, so every 0.x release must keep working there.
+
+GraphiQL 4 and later are not supported: they remove `useSchemaContext` and `useTheme`, and GraphiQL 3 does not support React 19. See [#735](https://github.com/nearform/mercurius-federation-info-graphiql-plugin/issues/735).
+
 ## Install in a custom GraphiQL App
 
 The plugin can be installed also in a custom GraphiQL app.
