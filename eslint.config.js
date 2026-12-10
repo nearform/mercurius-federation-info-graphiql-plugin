@@ -210,6 +210,7 @@ module.exports = [
         }
       ],
       'import-x/first': ['error'],
+      'import-x/named': ['error'],
       'import-x/no-amd': ['error'],
       'import-x/no-anonymous-default-export': ['warn'],
       'import-x/no-webpack-loader-syntax': ['error'],

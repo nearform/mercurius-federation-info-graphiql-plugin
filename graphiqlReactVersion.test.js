@@ -1,3 +1,5 @@
+import path from 'path'
+
 import rootPackage from './package.json'
 
 import graphiqlPackage from '@graphiql/react/package.json'
@@ -46,5 +48,17 @@ describe('External dependencies version check', () => {
     expect(rootPackage?.devDependencies['react']).versionIntersect(
       testingLibraryPackage?.peerDependencies['react']
     )
+  })
+})
+
+describe('@graphiql/react integration', () => {
+  // With two copies the plugin cannot read the GraphiQL context:
+  // keep graphiql and @graphiql/react on matching versions.
+  it('graphiql and the plugin share one copy of @graphiql/react', () => {
+    const fromPlugin = require.resolve('@graphiql/react/package.json')
+    const fromGraphiql = require.resolve('@graphiql/react/package.json', {
+      paths: [path.dirname(require.resolve('graphiql/package.json'))]
+    })
+    expect(fromGraphiql).toBe(fromPlugin)
   })
 })
