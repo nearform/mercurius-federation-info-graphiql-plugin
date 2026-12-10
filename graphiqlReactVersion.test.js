@@ -32,19 +32,19 @@ expect.extend({
 describe('External dependencies version check', () => {
   it('react version in graphiql', () => {
     expect(rootPackage?.devDependencies?.react).versionIntersect(
-      graphiqlPackage?.devDependencies?.react
+      graphiqlPackage?.peerDependencies?.react
     )
   })
 
   it('react-dom version in graphiql', () => {
     expect(rootPackage?.devDependencies['react-dom']).versionIntersect(
-      graphiqlPackage?.devDependencies['react-dom']
+      graphiqlPackage?.peerDependencies['react-dom']
     )
   })
 
   it('react version in @testing-library/react', () => {
     expect(rootPackage?.devDependencies['react']).versionIntersect(
-      testingLibraryPackage?.devDependencies['react']
+      testingLibraryPackage?.peerDependencies['react']
     )
   })
 })
