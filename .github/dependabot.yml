@@ -5,10 +5,23 @@ updates:
     schedule:
       interval: weekly
     ignore:
+      # Stay on the GraphiQL/React versions served by Mercurius (see #735):
+      # GraphiQL 4+ drops useSchemaContext/useTheme and GraphiQL 3 does not
+      # support React 19. graphiql 3.9 already moves to @graphiql/react 0.29.
+      - dependency-name: graphiql
+        versions:
+          - '>=3.9.0'
+      - dependency-name: '@graphiql/react'
+        versions:
+          - '>=0.29.0'
       - dependency-name: react
+        versions:
+          - '>=19.0.0'
         update-types:
           - version-update:semver-minor
       - dependency-name: react-dom
+        versions:
+          - '>=19.0.0'
         update-types:
           - version-update:semver-minor
       - dependency-name: '@testing-library/react'
