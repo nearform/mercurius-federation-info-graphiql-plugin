@@ -50,7 +50,7 @@ test('search filters services and opens the matching types', async ({
   await expect(page.getByRole('button', { name: 'user service' })).toBeHidden()
   await expect(page.getByRole('button', { name: 'post service' })).toBeHidden()
 
-  await page.locator('.MuiInputAdornment-positionEnd').click()
+  await page.getByRole('button', { name: 'Clear search' }).click()
   await expect(search).toHaveValue('')
   await expect(page.getByRole('button', { name: 'user service' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'post service' })).toBeVisible()

@@ -1,6 +1,12 @@
 import React from 'react'
 
-import { FormControl, TextField, InputAdornment, Box } from '@mui/material'
+import {
+  FormControl,
+  TextField,
+  InputAdornment,
+  IconButton,
+  Box
+} from '@mui/material'
 import SearchIcon from '@mui/icons-material/Search'
 import ClearIcon from '@mui/icons-material/Clear'
 
@@ -38,12 +44,17 @@ const SearchServiceInput = ({ query, setQuery }) => (
               </InputAdornment>
             ),
             endAdornment: (
-              <InputAdornment
-                position="end"
-                onClick={() => setQuery('')}
-                style={{ height: 'auto' }}
-              >
-                {!!query && <ClearIcon />}
+              <InputAdornment position="end" style={{ height: 'auto' }}>
+                {!!query && (
+                  <IconButton
+                    aria-label="Clear search"
+                    size="small"
+                    edge="end"
+                    onClick={() => setQuery('')}
+                  >
+                    <ClearIcon />
+                  </IconButton>
+                )}
               </InputAdornment>
             )
           }
