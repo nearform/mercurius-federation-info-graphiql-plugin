@@ -75,13 +75,15 @@ app.listen({ port: 3000 })
 
 ## Compatibility
 
-The plugin uses the GraphiQL 3 APIs of `@graphiql/react` (`useSchemaContext`, `useTheme`, `Spinner`, `useDragResize`) and is tested with the versions Mercurius serves:
+The plugin works with Mercurius 15 and later (`mercurius-federation-info` 0.3 requires Fastify 5), on the GraphiQL and React versions that Mercurius serves:
 
-| Package | Version |
-|---|---|
-| `graphiql` | 3.8.3 |
-| `@graphiql/react` | 0.28.2 (bundled in `graphiql` 3.8.3) |
-| `react`, `react-dom` | 18 |
+| Mercurius | `graphiql` | `@graphiql/react` | `react`, `react-dom` |
+|---|---|---|---|
+| 15.0 | 2.0.9 | 0.13.3 | 18.2.0 |
+| 15.1 – 16.1 | 3.7.1 | 0.26.2 | 18.3.1 |
+| 16.2 and later | 3.8.3 | 0.28.2 | 18.3.1 |
+
+CI runs against 3.8.3, the version served by the latest Mercurius.
 
 `mercurius-federation-info` loads the plugin from unpkg with a major range (`^0` by default) on the GraphiQL and React that Mercurius serves, so every 0.x release must keep working there.
 
