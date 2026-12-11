@@ -4,7 +4,7 @@ import { createGraphiQLFetcher } from '@graphiql/toolkit'
 
 import { federationInfoPlugin } from '../../src/federation-info-plugin'
 
-import 'graphiql/graphiql.css'
+import 'graphiql/graphiql.min.css'
 
 function App() {
   const federationSchemaUrl = 'http://localhost:3001/federation-schema'

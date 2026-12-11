@@ -20,11 +20,19 @@ describe('SearchServiceInput', () => {
     expect(mockSetQuery).toHaveBeenCalledWith('a')
   })
 
-  it('should clear input text when clicking clear icon', () => {
+  it('should clear input text when clicking clear button', () => {
     setup({ query: 'value' })
 
-    fireEvent.click(screen.getByTestId('ClearIcon'))
+    fireEvent.click(screen.getByRole('button', { name: 'Clear search' }))
 
     expect(mockSetQuery).toHaveBeenCalledWith('')
+  })
+
+  it('should not render clear button when query is empty', () => {
+    setup({ query: '' })
+
+    expect(
+      screen.queryByRole('button', { name: 'Clear search' })
+    ).not.toBeInTheDocument()
   })
 })

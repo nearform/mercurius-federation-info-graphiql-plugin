@@ -73,6 +73,22 @@ app.register(federationInfo, {
 app.listen({ port: 3000 })
 ```
 
+## Compatibility
+
+The plugin works with Mercurius 15 and later (`mercurius-federation-info` 0.3 requires Fastify 5), on the GraphiQL and React versions that Mercurius serves:
+
+| Mercurius | `graphiql` | `@graphiql/react` | `react`, `react-dom` |
+|---|---|---|---|
+| 15.0 | 2.0.9 | 0.13.3 | 18.2.0 |
+| 15.1 – 16.1 | 3.7.1 | 0.26.2 | 18.3.1 |
+| 16.2 and later | 3.8.3 | 0.28.2 | 18.3.1 |
+
+CI runs against 3.8.3, the version served by the latest Mercurius.
+
+`mercurius-federation-info` loads the plugin from unpkg with a major range (`^0` by default) on the GraphiQL and React that Mercurius serves, so every 0.x release must keep working there.
+
+GraphiQL 4 and later are not supported: they remove `useSchemaContext` and `useTheme`, and GraphiQL 3 does not support React 19. See [#735](https://github.com/nearform/mercurius-federation-info-graphiql-plugin/issues/735).
+
 ## Install in a custom GraphiQL App
 
 The plugin can be installed also in a custom GraphiQL app.

@@ -1,9 +1,9 @@
 import React from 'react'
-import TreeView from '@mui/lab/TreeView'
-import TreeItem, { treeItemClasses } from '@mui/lab/TreeItem'
+import { SimpleTreeView } from '@mui/x-tree-view/SimpleTreeView'
+import { TreeItem, treeItemClasses } from '@mui/x-tree-view/TreeItem'
 import { Box } from '@mui/material'
-import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
-import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline'
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutlineOutlined'
+import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutlineOutlined'
 import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked'
 
 import ExternalLabel from '../ExternalLabel/ExternalLabel'
@@ -57,15 +57,15 @@ const ServiceGraphqlType = ({ type, serviceName }) => {
   const itemValues = Object.values(type.itemsMap)
   return (
     <ServiceItemTree
-      nodeId={`${serviceName}-${type.name}`}
+      itemId={`${serviceName}-${type.name}`}
       label={<ServiceGraphqFieldTypeName type={type} />}
     >
       {itemValues.map((field, index) => {
-        const nodeId = `${serviceName}-${type.name}-${index}`
+        const itemId = `${serviceName}-${type.name}-${index}`
         const isKey = type?.key?.find(key => key.value === field.name)
         return (
           <ServiceItemTree
-            nodeId={nodeId}
+            itemId={itemId}
             key={index}
             label={<ServiceGraphqlField field={field} isKey={isKey} />}
           />
@@ -85,18 +85,20 @@ const ServiceGraphqlType = ({ type, serviceName }) => {
 const ServiceItem = ({ supportedItemsMap, serviceName, sx }) => {
   const { openServiceTreeNodes, setOpenServiceTreeNodes } = usePluginState()
 
-  const handleNodeToggle = (event, nodeIds) => {
-    setOpenServiceTreeNodes(nodeIds)
+  const handleExpandedItemsChange = (event, itemIds) => {
+    setOpenServiceTreeNodes(itemIds)
   }
 
   return (
-    <TreeView
-      defaultCollapseIcon={<RemoveCircleOutlineIcon />}
-      defaultExpandIcon={<AddCircleOutlineIcon />}
-      defaultEndIcon={<RadioButtonUncheckedIcon />}
+    <SimpleTreeView
+      slots={{
+        collapseIcon: RemoveCircleOutlineIcon,
+        expandIcon: AddCircleOutlineIcon,
+        endIcon: RadioButtonUncheckedIcon
+      }}
       sx={sx}
-      expanded={openServiceTreeNodes}
-      onNodeToggle={handleNodeToggle}
+      expandedItems={openServiceTreeNodes}
+      onExpandedItemsChange={handleExpandedItemsChange}
     >
       {supportedItemsMap.map(type => (
         <ServiceGraphqlType
@@ -105,7 +107,7 @@ const ServiceItem = ({ supportedItemsMap, serviceName, sx }) => {
           serviceName={serviceName}
         />
       ))}
-    </TreeView>
+    </SimpleTreeView>
   )
 }
 
