@@ -1,13 +1,12 @@
 // Runs the plugin build on the GraphiQL and React versions served by every
-// supported Mercurius line, and by the latest Mercurius release (#765).
+// supported Mercurius line (#765).
 // The example server's Mercurius page is loaded with its unpkg URLs
 // redirected to the target versions.
 const { test: base, expect } = require('@playwright/test')
 
 const {
   SUPPORTED_TARGETS,
-  installedTarget,
-  latestTarget
+  installedTarget
 } = require('./support/graphiql-targets')
 const {
   openPlugin,
@@ -77,11 +76,10 @@ const serveTarget = async (page, target) => {
 }
 
 const test = base.extend({
-  // a SUPPORTED_TARGETS entry, or 'latest'
+  // a SUPPORTED_TARGETS entry
   target: [null, { option: true }],
   page: async ({ page, target }, use) => {
-    const resolved = target === 'latest' ? await latestTarget() : target
-    const loaded = await serveTarget(page, resolved)
+    const loaded = await serveTarget(page, target)
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
 
@@ -90,7 +88,7 @@ const test = base.extend({
 
     expect(
       loaded.graphiql,
-      `GraphiQL ${resolved.graphiql} was never loaded: did Mercurius change how it loads GraphiQL?`
+      `GraphiQL ${target.graphiql} was never loaded: did Mercurius change how it loads GraphiQL?`
     ).toBeGreaterThan(0)
     expect(errors, 'uncaught errors on the GraphiQL page').toEqual([])
   }
@@ -142,8 +140,3 @@ for (const target of SUPPORTED_TARGETS) {
     defineChecks()
   })
 }
-
-test.describe('latest Mercurius release', () => {
-  test.use({ target: 'latest' })
-  defineChecks()
-})

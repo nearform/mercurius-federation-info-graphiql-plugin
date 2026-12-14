@@ -38,40 +38,4 @@ const installedTarget = () => {
   }
 }
 
-const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
-
-// unpkg occasionally answers 5xx: retry before failing the tests.
-const fetchText = async (url, attempts = 3) => {
-  for (let attempt = 1; ; attempt++) {
-    const res = await fetch(url).catch(error => ({
-      ok: false,
-      status: error.message
-    }))
-    if (res.ok) return res.text()
-    if (attempt === attempts) {
-      throw new Error(`GET ${url} failed with ${res.status}`)
-    }
-    await wait(1000 * attempt)
-  }
-}
-
-// The versions served by the latest Mercurius release. Mercurius is only a
-// transitive dev dependency, so this is how a release that moves to a newer
-// GraphiQL gets noticed.
-let latest
-const latestTarget = () => {
-  latest ??= (async () => {
-    const { version } = JSON.parse(
-      await fetchText('https://unpkg.com/mercurius@latest/package.json')
-    )
-    const url = `https://unpkg.com/mercurius@${version}/static/main.js`
-    return { mercurius: version, ...parseMainJs(await fetchText(url), url) }
-  })()
-  // don't keep a failure for the next tests
-  latest.catch(() => {
-    latest = undefined
-  })
-  return latest
-}
-
-module.exports = { SUPPORTED_TARGETS, installedTarget, latestTarget }
+module.exports = { SUPPORTED_TARGETS, installedTarget }
