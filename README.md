@@ -83,7 +83,7 @@ The plugin works with Mercurius 15 and later (`mercurius-federation-info` 0.3 re
 | 15.1 – 16.1 | 3.7.1 | 0.26.2 | 18.3.1 |
 | 16.2 and later | 3.8.3 | 0.28.2 | 18.3.1 |
 
-CI runs against 3.8.3, the version served by the latest Mercurius.
+CI runs the plugin on every row of this table (`tests/compat.spec.js`). The rows are defined in `tests/support/graphiql-targets.js`: keep them in sync with this table.
 
 `mercurius-federation-info` loads the plugin from unpkg with a major range (`^0` by default) on the GraphiQL and React that Mercurius serves, so every 0.x release must keep working there.
 
