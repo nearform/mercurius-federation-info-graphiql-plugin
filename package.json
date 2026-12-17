@@ -74,7 +74,7 @@
     "husky": "^9.0.11",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
-    "lint-staged": "^15.0.2",
+    "lint-staged": "^17.7.0",
     "mercurius-federation-info": "*",
     "prettier": "^3.0.3",
     "prop-types": "^15.8.1",
