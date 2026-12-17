@@ -50,7 +50,7 @@
     "@mui/x-tree-view": "^9.19.0",
     "@playwright/test": "^1.62.1",
     "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.4.3",
     "@vitejs/plugin-react": "^6.3.1",
