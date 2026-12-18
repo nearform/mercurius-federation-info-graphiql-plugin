@@ -14,6 +14,13 @@ updates:
       - dependency-name: '@graphiql/react'
         versions:
           - '>=0.29.0'
+      # graphql 17 cannot be adopted yet (see #764): @mercuriusjs/federation
+      # and @mercuriusjs/gateway still depend on graphql ^16 and fail on 17
+      # ("field.toConfig is not a function"), and mercurius-federation-info
+      # uses a default import that graphql 17's ESM build no longer provides.
+      - dependency-name: graphql
+        versions:
+          - '>=17.0.0'
       - dependency-name: react
         versions:
           - '>=19.0.0'
