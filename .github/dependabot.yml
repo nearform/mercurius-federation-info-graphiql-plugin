@@ -27,6 +27,11 @@ updates:
       - dependency-name: '@testing-library/react'
         update-types:
           - version-update:semver-minor
+      # graphql 17 is not supported yet by @mercuriusjs/federation,
+      # @mercuriusjs/gateway and mercurius-federation-info (see #764).
+      - dependency-name: graphql
+        versions:
+          - '>=17.0.0'
   - package-ecosystem: github-actions
     directory: /
     schedule:
